@@ -85,6 +85,37 @@
                 @enderror
             </div>
 
+            <div class="col-md-6">
+                <label class="form-label fw-semibold" for="profession">
+                    <i class="bi bi-briefcase-fill text-primary me-1"></i>Profession
+                </label>
+                <input id="profession" type="text" name="profession"
+                    value="{{ old('profession', $membre->profession ?? '') }}"
+                    class="form-control @error('profession') is-invalid @enderror"
+                    placeholder="Ex : Étudiant">
+                @error('profession')
+                    <div class="invalid-feedback">{{ $message }}</div>
+                @enderror
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label fw-semibold" for="photo">
+                    <i class="bi bi-camera-fill text-primary me-1"></i>Photo du membre
+                </label>
+                @if ($membre?->photo)
+                    <div class="mb-2">
+                        <img src="{{ route('membres.photo', $membre) }}" alt="Photo actuelle"
+                            style="width:64px;height:64px;object-fit:cover;border-radius:50%">
+                    </div>
+                @endif
+                <input id="photo" type="file" name="photo" accept="image/*"
+                    class="form-control @error('photo') is-invalid @enderror">
+                <small class="text-muted">Image JPG, PNG ou WebP, 2 Mo maximum.</small>
+                @error('photo')
+                    <div class="invalid-feedback">{{ $message }}</div>
+                @enderror
+            </div>
+
             <!-- Statut -->
             <div class="col-md-6">
                 <label class="form-label fw-semibold">

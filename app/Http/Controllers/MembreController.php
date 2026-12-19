@@ -5,7 +5,9 @@ namespace App\Http\Controllers;
 use App\Models\Membre;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 /**
  * CRUD complet de gestion des membres de l'association.
@@ -40,6 +42,7 @@ class MembreController extends Controller
     {
         $donnees = $this->validerDonnees($request);
         $donnees['matricule'] = Membre::genererMatricule();
+        $donnees['photo'] = $request->file('photo')?->store('membres', 'local');
 
         Membre::create($donnees);
 
@@ -75,6 +78,24 @@ class MembreController extends Controller
         ]);
     }
 
+    public function cartes(): View
+    {
+        $membres = Membre::query()
+            ->where('carte', true)
+            ->orderBy('nom')
+            ->orderBy('prenom')
+            ->get();
+
+        return view('membres.cartes', compact('membres'));
+    }
+
+    public function photo(Membre $membre): StreamedResponse
+    {
+        abort_unless($membre->photo && Storage::disk('local')->exists($membre->photo), 404);
+
+        return Storage::disk('local')->response($membre->photo);
+    }
+
     public function bureau(): View
     {
         $membres = Membre::query()
@@ -97,6 +118,17 @@ class MembreController extends Controller
     public function update(Request $request, Membre $membre): RedirectResponse
     {
         $donnees = $this->validerDonnees($request, $membre->id);
+        unset($donnees['photo']);
+
+        if ($request->hasFile('photo')) {
+            $nouvellePhoto = $request->file('photo')->store('membres', 'local');
+
+            if ($membre->photo) {
+                Storage::disk('local')->delete($membre->photo);
+            }
+
+            $donnees['photo'] = $nouvellePhoto;
+        }
 
         $membre->update($donnees);
 
@@ -106,6 +138,10 @@ class MembreController extends Controller
 
     public function destroy(Membre $membre): RedirectResponse
     {
+        if ($membre->photo) {
+            Storage::disk('local')->delete($membre->photo);
+        }
+
         $membre->delete();
 
         return redirect()->route('membres.index')
@@ -118,6 +154,8 @@ class MembreController extends Controller
             'nom' => ['required', 'string', 'max:100'],
             'prenom' => ['required', 'string', 'max:100'],
             'telephone' => ['nullable', 'string', 'max:30'],
+            'profession' => ['nullable', 'string', 'max:100'],
+            'photo' => ['nullable', 'image', 'max:2048'],
             'date_adhesion' => ['required', 'date'],
             'statut' => ['required', 'in:actif,inactif'],
             'role' => ['nullable', 'string', 'max:100'],

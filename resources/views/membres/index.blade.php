@@ -21,6 +21,10 @@
             <i class="bi bi-credit-card-2-front me-1"></i>
             Cartes
         </a>
+        <a href="{{ route('membres.cartes') }}" class="btn btn-outline-success">
+            <i class="bi bi-printer me-1"></i>
+            Imprimer les cartes
+        </a>
 
         <a href="{{ route('exports.membres.pdf') }}" target="_blank" class="btn btn-outline-danger">
             <i class="bi bi-file-earmark-pdf me-1"></i>

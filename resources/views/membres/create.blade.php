@@ -48,7 +48,7 @@
 
         </div>
 
-        <form method="POST" action="{{ route('membres.store') }}">
+        <form method="POST" action="{{ route('membres.store') }}" enctype="multipart/form-data">
 
             @csrf
 

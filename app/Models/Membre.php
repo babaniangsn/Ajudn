@@ -15,6 +15,8 @@ use Illuminate\Support\Carbon;
  * @property string $nom
  * @property string $prenom
  * @property string|null $telephone
+ * @property string|null $profession
+ * @property string|null $photo
  * @property Carbon $date_adhesion
  * @property string $statut
  */
@@ -27,6 +29,8 @@ class Membre extends Model
         'nom',
         'prenom',
         'telephone',
+        'profession',
+        'photo',
         'date_adhesion',
         'statut',
         'role',
