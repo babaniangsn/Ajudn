@@ -39,7 +39,7 @@
 
         
 
-        <form method="POST" action="{{ route('membres.update', $membre) }}">
+        <form method="POST" action="{{ route('membres.update', $membre) }}" enctype="multipart/form-data">
 
             @csrf
             @method('PUT')

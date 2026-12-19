@@ -31,6 +31,11 @@
             Imprimer
         </button>
 
+        <a href="{{ route('membres.cartes') }}" class="btn btn-outline-success rounded-pill">
+            <i class="bi bi-credit-card-2-front me-1"></i>
+            Choisir les cartes à imprimer
+        </a>
+
     </div>
 
 </div>
