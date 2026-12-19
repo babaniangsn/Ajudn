@@ -5,7 +5,9 @@ namespace App\Http\Controllers;
 use App\Models\Membre;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 /**
  * CRUD complet de gestion des membres de l'association.
@@ -38,6 +40,10 @@ class MembreController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $donnees = $this->validerDonnees($request);
+        unset($donnees['photo']);
+        if ($request->hasFile('photo')) {
+            $donnees['photo'] = $request->file('photo')->store('membres', 'local');
+        }
         $donnees['matricule'] = Membre::genererMatricule();
 
         Membre::create($donnees);
@@ -57,6 +63,36 @@ class MembreController extends Controller
         ]);
     }
 
+    public function carte(Request $request): View
+    {
+        $filtre = $request->query('filtre', 'tous');
+
+        $membres = Membre::query()
+            ->when($filtre === 'avec', fn ($q) => $q->where('carte', true))
+            ->when($filtre === 'sans', fn ($q) => $q->where('carte', false))
+            ->orderBy('nom')
+            ->get();
+
+        return view('membres.carte', [
+            'membres' => $membres,
+            'filtre' => $filtre,
+        ]);
+    }
+
+    public function cartes(): View
+    {
+        $membres = Membre::query()->orderBy('nom')->orderBy('prenom')->get();
+
+        return view('membres.cartes', compact('membres'));
+    }
+
+    public function photo(Membre $membre): BinaryFileResponse
+    {
+        abort_unless($membre->photo && Storage::disk('local')->exists($membre->photo), 404);
+
+        return response()->file(Storage::disk('local')->path($membre->photo));
+    }
+
     public function edit(Membre $membre): View
     {
         return view('membres.edit', compact('membre'));
@@ -65,8 +101,19 @@ class MembreController extends Controller
     public function update(Request $request, Membre $membre): RedirectResponse
     {
         $donnees = $this->validerDonnees($request, $membre->id);
+        unset($donnees['photo']);
 
-        $membre->update($donnees);
+        if ($request->hasFile('photo')) {
+            $anciennePhoto = $membre->photo;
+            $donnees['photo'] = $request->file('photo')->store('membres', 'local');
+            $membre->update($donnees);
+
+            if ($anciennePhoto) {
+                Storage::disk('local')->delete($anciennePhoto);
+            }
+        } else {
+            $membre->update($donnees);
+        }
 
         return redirect()->route('membres.index')
             ->with('success', 'Les informations du membre ont été mises à jour.');
@@ -74,6 +121,10 @@ class MembreController extends Controller
 
     public function destroy(Membre $membre): RedirectResponse
     {
+        if ($membre->photo) {
+            Storage::disk('local')->delete($membre->photo);
+        }
+
         $membre->delete();
 
         return redirect()->route('membres.index')
@@ -86,13 +137,18 @@ class MembreController extends Controller
             'nom' => ['required', 'string', 'max:100'],
             'prenom' => ['required', 'string', 'max:100'],
             'telephone' => ['nullable', 'string', 'max:30'],
+            'profession' => ['nullable', 'string', 'max:100'],
+            'photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png', 'max:2048'],
             'date_adhesion' => ['required', 'date'],
             'statut' => ['required', 'in:actif,inactif'],
+            'carte' => ['required', 'boolean'],
         ], [
             'nom.required' => 'Le nom est obligatoire.',
             'prenom.required' => 'Le prénom est obligatoire.',
             'date_adhesion.required' => "La date d'adhésion est obligatoire.",
             'statut.required' => 'Le statut est obligatoire.',
+            'carte.required' => 'Le statut de la carte est obligatoire.',
+            'carte.boolean' => 'Le statut de la carte est invalide.',
         ]);
     }
 }

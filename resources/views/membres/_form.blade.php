@@ -2,36 +2,62 @@
 
 <div class="row g-3">
     <div class="col-md-4">
-        <label class="form-label">Prénom <span class="text-danger">*</span></label>
-        <input type="text" name="prenom" value="{{ old('prenom', $membre->prenom ?? '') }}" class="form-control @error('prenom') is-invalid @enderror" required>
+        <label for="prenom" class="form-label">Prénom <span class="text-danger">*</span></label>
+        <input id="prenom" type="text" name="prenom" value="{{ old('prenom', $membre->prenom ?? '') }}" class="form-control @error('prenom') is-invalid @enderror" required>
         @error('prenom') <div class="invalid-feedback">{{ $message }}</div> @enderror
     </div>
 
     <div class="col-md-4">
-        <label class="form-label">Nom <span class="text-danger">*</span></label>
-        <input type="text" name="nom" value="{{ old('nom', $membre->nom ?? '') }}" class="form-control @error('nom') is-invalid @enderror" required>
+        <label for="nom" class="form-label">Nom <span class="text-danger">*</span></label>
+        <input id="nom" type="text" name="nom" value="{{ old('nom', $membre->nom ?? '') }}" class="form-control @error('nom') is-invalid @enderror" required>
         @error('nom') <div class="invalid-feedback">{{ $message }}</div> @enderror
     </div>
 
     <div class="col-md-4">
-        <label class="form-label">Téléphone</label>
-        <input type="text" name="telephone" value="{{ old('telephone', $membre->telephone ?? '') }}" class="form-control @error('telephone') is-invalid @enderror" placeholder="77 123 45 67">
+        <label for="telephone" class="form-label">Téléphone</label>
+        <input id="telephone" type="tel" name="telephone" value="{{ old('telephone', $membre->telephone ?? '') }}" class="form-control @error('telephone') is-invalid @enderror" placeholder="77 123 45 67">
         @error('telephone') <div class="invalid-feedback">{{ $message }}</div> @enderror
     </div>
 
     <div class="col-md-4">
-        <label class="form-label">Date d'adhésion <span class="text-danger">*</span></label>
-        <input type="date" name="date_adhesion" value="{{ old('date_adhesion', isset($membre) ? $membre->date_adhesion->format('Y-m-d') : now()->format('Y-m-d')) }}" class="form-control @error('date_adhesion') is-invalid @enderror" required>
+        <label for="profession" class="form-label">Profession</label>
+        <input id="profession" type="text" name="profession" value="{{ old('profession', $membre->profession ?? '') }}" class="form-control @error('profession') is-invalid @enderror" placeholder="Ex. enseignant, commerçant…" maxlength="100">
+        @error('profession') <div class="invalid-feedback">{{ $message }}</div> @enderror
+    </div>
+
+    <div class="col-md-6">
+        <label for="photo" class="form-label">Photo du membre</label>
+        @if (isset($membre) && $membre->photo)
+            <div class="mb-2"><img src="{{ route('membres.photo', $membre) }}" alt="Photo actuelle de {{ $membre->nom_complet }}" style="width:76px;height:76px;object-fit:cover;border-radius:50%;border:3px solid #e4e9e2"></div>
+            <div class="form-text mb-2">Laissez vide pour conserver la photo actuelle.</div>
+        @endif
+        <input id="photo" type="file" name="photo" accept="image/jpeg,image/png" class="form-control @error('photo') is-invalid @enderror">
+        <div class="form-text">Photo de face, JPG ou PNG, 2 Mo maximum.</div>
+        @error('photo') <div class="invalid-feedback">{{ $message }}</div> @enderror
+    </div>
+
+    <div class="col-md-4">
+        <label for="date_adhesion" class="form-label">Date d'adhésion <span class="text-danger">*</span></label>
+        <input id="date_adhesion" type="date" name="date_adhesion" value="{{ old('date_adhesion', isset($membre) ? $membre->date_adhesion->format('Y-m-d') : now()->format('Y-m-d')) }}" class="form-control @error('date_adhesion') is-invalid @enderror" required>
         @error('date_adhesion') <div class="invalid-feedback">{{ $message }}</div> @enderror
     </div>
 
     <div class="col-md-4">
-        <label class="form-label">Statut <span class="text-danger">*</span></label>
-        <select name="statut" class="form-select @error('statut') is-invalid @enderror" required>
+        <label for="statut" class="form-label">Statut <span class="text-danger">*</span></label>
+        <select id="statut" name="statut" class="form-select @error('statut') is-invalid @enderror" required>
             <option value="actif" @selected(old('statut', $membre->statut ?? 'actif') === 'actif')>Actif</option>
             <option value="inactif" @selected(old('statut', $membre->statut ?? '') === 'inactif')>Inactif</option>
         </select>
         @error('statut') <div class="invalid-feedback">{{ $message }}</div> @enderror
+    </div>
+
+    <div class="col-md-4">
+        <label for="carte" class="form-label">Carte membre <span class="text-danger">*</span></label>
+        <select id="carte" name="carte" class="form-select @error('carte') is-invalid @enderror" required>
+            <option value="1" @selected(old('carte', $membre?->carte ?? false) == 1)>Avec carte</option>
+            <option value="0" @selected(old('carte', $membre?->carte ?? false) == 0)>Sans carte</option>
+        </select>
+        @error('carte') <div class="invalid-feedback">{{ $message }}</div> @enderror
     </div>
 </div>
 

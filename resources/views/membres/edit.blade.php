@@ -4,14 +4,11 @@
 
 @section('contenu')
 
-    <div class="d-flex align-items-center gap-2 mb-4">
-        <a href="{{ route('membres.index') }}" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left"></i></a>
-        <h3 class="fw-bold mb-0">Modifier {{ $membre->nom_complet }}</h3>
-    </div>
+    <div class="page-heading"><div><h1>Modifier le membre</h1><p>{{ $membre->nom_complet }} · Mettez à jour ses informations.</p></div><a href="{{ route('membres.index') }}" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-1"></i>Retour à la liste</a></div>
 
     <div class="card">
         <div class="card-body">
-            <form method="POST" action="{{ route('membres.update', $membre) }}">
+            <form method="POST" action="{{ route('membres.update', $membre) }}" enctype="multipart/form-data">
                 @csrf
                 @method('PUT')
                 @include('membres._form', ['membre' => $membre])

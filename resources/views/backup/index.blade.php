@@ -4,14 +4,16 @@
 
 @section('contenu')
 
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h3 class="fw-bold mb-0"><i class="bi bi-database-fill-down me-2"></i>Sauvegarde de la base de données</h3>
-        <form method="POST" action="{{ route('backup.creer') }}">
+    <div class="page-heading">
+        <div>
+            <h1><i class="bi bi-database-fill-down me-2" style="color:#176b4b"></i>Sauvegardes</h1>
+            <p>Créez et téléchargez une copie de la base de données.</p>
+        </div>
+        <form class="page-actions" method="POST" action="{{ route('backup.creer') }}">
             @csrf
-            <button class="btn btn-primary"><i class="bi bi-cloud-arrow-down me-1"></i> Nouvelle sauvegarde</button>
+            <button type="submit" class="btn btn-primary"><i class="bi bi-cloud-arrow-down me-1"></i>Nouvelle sauvegarde</button>
         </form>
     </div>
-
     <div class="alert alert-info">
         <i class="bi bi-info-circle me-1"></i>
         La sauvegarde utilise l'outil <code>mysqldump</code>, qui doit être installé et accessible sur le serveur

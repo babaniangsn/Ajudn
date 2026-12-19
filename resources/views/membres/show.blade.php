@@ -4,12 +4,7 @@
 
 @section('contenu')
 
-    <div class="d-flex align-items-center gap-2 mb-4">
-        <a href="{{ route('membres.index') }}" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left"></i></a>
-        <h3 class="fw-bold mb-0">{{ $membre->nom_complet }}</h3>
-        <span class="badge {{ $membre->statut === 'actif' ? 'badge-statut-actif' : 'badge-statut-inactif' }}">{{ ucfirst($membre->statut) }}</span>
-        <span class="badge {{ $estAJour ? 'badge-ajour' : 'badge-retard' }}">{{ $estAJour ? 'À jour' : 'En retard' }}</span>
-    </div>
+    <div class="page-heading"><div><div class="d-flex flex-wrap align-items-center gap-2"><h1>{{ $membre->nom_complet }}</h1><span class="badge {{ $membre->statut === 'actif' ? 'badge-statut-actif' : 'badge-statut-inactif' }}">{{ ucfirst($membre->statut) }}</span><span class="badge {{ $estAJour ? 'badge-ajour' : 'badge-retard' }}">{{ $estAJour ? 'À jour' : 'En retard' }}</span></div><p>Fiche adhérent et historique des cotisations.</p></div><div class="page-actions"><a href="{{ route('membres.index') }}" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-1"></i>Retour</a><a href="{{ route('membres.edit', $membre) }}" class="btn btn-outline-primary"><i class="bi bi-pencil me-1"></i>Modifier</a><a href="{{ route('cotisations.create', ['membre_id' => $membre->id]) }}" class="btn btn-primary"><i class="bi bi-plus-circle me-1"></i>Paiement</a></div></div>
 
     <div class="row g-3 mb-3">
         <div class="col-md-6">
@@ -18,6 +13,7 @@
                 <div class="card-body">
                     <dl class="row mb-0">
                         <dt class="col-5">Téléphone</dt><dd class="col-7">{{ $membre->telephone ?: '—' }}</dd>
+                        <dt class="col-5">Profession</dt><dd class="col-7">{{ $membre->profession ?: '—' }}</dd>
                         <dt class="col-5">Date d'adhésion</dt><dd class="col-7">{{ $membre->date_adhesion->format('d/m/Y') }}</dd>
                     </dl>
                 </div>

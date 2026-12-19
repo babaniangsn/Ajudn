@@ -4,14 +4,14 @@
     <meta charset="UTF-8">
     <title>Historique des cotisations</title>
     <style>
-        body { font-family: DejaVu Sans, sans-serif; font-size: 11px; color: #1f2937; }
-        h2 { text-align: center; color: #2563eb; margin-bottom: 4px; }
+        body { font-family: DejaVu Sans, sans-serif; font-size: 11px; color: #18352a; }
+        h2 { text-align: center; color: #176b4b; margin-bottom: 4px; }
         p.sous-titre { text-align: center; color: #6b7280; margin-top: 0; margin-bottom: 16px; }
         table { width: 100%; border-collapse: collapse; }
         th, td { border: 1px solid #d1d5db; padding: 6px 8px; text-align: left; }
-        th { background: #eef2ff; color: #1e3a8a; }
+        th { background: #e8f3e9; color: #104d38; }
         tr:nth-child(even) { background: #f9fafb; }
-        tfoot td { font-weight: bold; background: #dcfce7; }
+        tfoot td { font-weight: bold; background: #e4f4e8; }
     </style>
 </head>
 <body>

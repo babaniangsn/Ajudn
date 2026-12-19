@@ -8,8 +8,7 @@
 
 @section('contenu')
 
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
-        <h3 class="fw-bold mb-0"><i class="bi bi-cash-coin me-2"></i>Cotisations</h3>
+    <div class="page-heading"><div><h1><i class="bi bi-cash-coin me-2" style="color:#176b4b"></i>Cotisations</h1><p>Historique et suivi des paiements de l’association.</p></div><div class="page-actions">
         <div class="d-flex gap-2">
             <a href="{{ route('exports.cotisations.pdf') }}" target="_blank" class="btn btn-outline-danger">
                 <i class="bi bi-file-earmark-pdf me-1"></i> PDF
@@ -20,11 +19,13 @@
         </div>
     </div>
 
+    </div>
+
     <div class="card mb-3">
         <div class="card-body">
             <form method="GET" class="row g-2">
                 <div class="col-md-3">
-                    <select name="mois" class="form-select">
+                    <select name="mois" class="form-select" aria-label="Filtrer par mois">
                         <option value="">Tous les mois</option>
                         @foreach ($moisNoms as $num => $nom)
                             <option value="{{ $num }}" @selected(($filtres['mois'] ?? '') == $num)>{{ $nom }}</option>
@@ -32,7 +33,7 @@
                     </select>
                 </div>
                 <div class="col-md-3">
-                    <input type="number" name="annee" value="{{ $filtres['annee'] ?? '' }}" class="form-control" placeholder="Année (ex: {{ now()->year }})">
+                    <input type="number" name="annee" value="{{ $filtres['annee'] ?? '' }}" class="form-control" min="2000" max="2100" aria-label="Filtrer par année" placeholder="Année (ex. {{ now()->year }})">
                 </div>
                 <div class="col-md-3 d-grid">
                     <button class="btn btn-primary"><i class="bi bi-funnel me-1"></i> Filtrer</button>
@@ -85,7 +86,7 @@
                             </td>
                         </tr>
                     @empty
-                        <tr><td colspan="5" class="text-center text-muted py-4">Aucune cotisation trouvée.</td></tr>
+                        <tr><td colspan="5" class="text-center text-muted py-5"><i class="bi bi-cash-coin fs-3 d-block mb-2"></i>Aucune cotisation trouvée pour ces critères.</td></tr>
                     @endforelse
                 </tbody>
             </table>

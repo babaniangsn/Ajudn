@@ -4,10 +4,7 @@
 
 @section('contenu')
 
-    <div class="d-flex align-items-center gap-2 mb-4">
-        <a href="{{ route('cotisations.index') }}" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left"></i></a>
-        <h3 class="fw-bold mb-0">Modifier le paiement</h3>
-    </div>
+    <div class="page-heading"><div><h1>Modifier le paiement</h1><p>Référence {{ $cotisation->reference }} · {{ $cotisation->periode_libelle }}</p></div><a href="{{ route('cotisations.index') }}" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-1"></i>Retour aux cotisations</a></div>
 
     <div class="card">
         <div class="card-body">
@@ -26,14 +23,14 @@
                     </div>
 
                     <div class="col-md-4">
-                        <label class="form-label">Montant (FCFA) <span class="text-danger">*</span></label>
-                        <input type="number" step="0.01" min="1" name="montant" value="{{ old('montant', $cotisation->montant) }}" class="form-control @error('montant') is-invalid @enderror" required>
+                        <label for="montant" class="form-label">Montant (FCFA) <span class="text-danger">*</span></label>
+                        <input id="montant" type="number" step="0.01" min="1" name="montant" value="{{ old('montant', $cotisation->montant) }}" class="form-control @error('montant') is-invalid @enderror" required>
                         @error('montant') <div class="invalid-feedback">{{ $message }}</div> @enderror
                     </div>
 
                     <div class="col-md-4">
-                        <label class="form-label">Date de paiement <span class="text-danger">*</span></label>
-                        <input type="date" name="date_paiement" value="{{ old('date_paiement', $cotisation->date_paiement->format('Y-m-d')) }}" class="form-control @error('date_paiement') is-invalid @enderror" required>
+                        <label for="date_paiement" class="form-label">Date de paiement <span class="text-danger">*</span></label>
+                        <input id="date_paiement" type="date" name="date_paiement" value="{{ old('date_paiement', $cotisation->date_paiement->format('Y-m-d')) }}" class="form-control @error('date_paiement') is-invalid @enderror" required>
                         @error('date_paiement') <div class="invalid-feedback">{{ $message }}</div> @enderror
                     </div>
 

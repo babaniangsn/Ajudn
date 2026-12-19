@@ -4,10 +4,16 @@
 
 @section('contenu')
 
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
-        <h3 class="fw-bold mb-0"><i class="bi bi-person-vcard me-2"></i>Membres de l'association</h3>
+    <div class="page-heading"><div><h1><i class="bi bi-person-vcard me-2" style="color:#176b4b"></i>Membres de l’association</h1><p>Consultez, recherchez et gérez les adhérents.</p></div><div class="page-actions">
         <div class="d-flex gap-2">
-            <a href="{{ route('exports.membres.pdf') }}" target="_blank" class="btn btn-outline-danger">
+            <a href="{{ route('membres.carte') }}" class="btn btn-outline-primary">
+                <i class="bi bi-list-check me-1"></i> Suivi cartes
+            </a>
+            <a href="{{ route('membres.cartes') }}" class="btn btn-outline-success">
+                <i class="bi bi-eye me-1"></i> Aperçu cartes
+            </a>
+            <a href="{{ route('membres.cartes') }}" class="btn btn-outline-success"><i class="bi bi-credit-card-2-front me-1"></i>Imprimer les cartes</a>
+            <a href="{{ route('exports.membres.pdf') }}" target="_blank" rel="noopener" class="btn btn-outline-danger">
                 <i class="bi bi-file-earmark-pdf me-1"></i> PDF
             </a>
             <a href="{{ route('membres.create') }}" class="btn btn-primary">
@@ -16,11 +22,13 @@
         </div>
     </div>
 
+    </div>
+
     <div class="card mb-3">
         <div class="card-body">
             <form method="GET" class="row g-2">
                 <div class="col-md-7">
-                    <input type="text" name="q" value="{{ $q }}" class="form-control" placeholder="Rechercher par nom, prénom ou téléphone...">
+                    <input type="search" name="q" value="{{ $q }}" class="form-control" aria-label="Rechercher un membre" placeholder="Nom, prénom ou téléphone…">
                 </div>
                 <div class="col-md-3">
                     <select name="statut" class="form-select">
@@ -90,7 +98,7 @@
                             </td>
                         </tr>
                     @empty
-                        <tr><td colspan="7" class="text-center text-muted py-4">Aucun membre trouvé.</td></tr>
+                        <tr><td colspan="5" class="text-center text-muted py-5"><i class="bi bi-people fs-3 d-block mb-2"></i>Aucun membre trouvé. Essayez de modifier vos filtres ou ajoutez un nouveau membre.</td></tr>
                     @endforelse
                 </tbody>
             </table>

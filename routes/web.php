@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 */
 
-Route::redirect('/', '/login');
+Route::view('/', 'home')->name('home');
 
 // Authentification
 Route::middleware('guest')->group(function () {
@@ -31,6 +31,12 @@ Route::middleware('auth.admin')->group(function () {
 
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
+    Route::get('membres/carte', [MembreController::class, 'carte'])->name('membres.carte');
+    Route::get('membres/cartes', [MembreController::class, 'cartes'])->name('membres.cartes');
+    Route::get('membres/cartes/historique', [ExportController::class, 'historiqueCartes'])->name('membres.cartes.historique');
+    Route::get('membres/cartes/pdf', fn () => redirect()->route('membres.cartes'))->name('membres.cartes.pdf.selection');
+    Route::post('membres/cartes/pdf', [ExportController::class, 'cartesMembresPdf'])->name('membres.cartes.pdf');
+    Route::get('membres/{membre}/photo', [MembreController::class, 'photo'])->name('membres.photo');
     Route::resource('membres', MembreController::class);
 
     Route::resource('cotisations', CotisationController::class)->except(['show']);
