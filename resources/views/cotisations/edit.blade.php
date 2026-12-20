@@ -136,6 +136,17 @@
 
                 </div>
 
+                <div class="col-12">
+                    <label for="motif" class="form-label fw-semibold">Motif de la correction <span class="text-danger">*</span></label>
+                    <textarea id="motif" name="motif" rows="3" maxlength="500"
+                        class="form-control @error('motif') is-invalid @enderror"
+                        placeholder="Expliquez brièvement pourquoi le paiement est corrigé."
+                        required>{{ old('motif') }}</textarea>
+                    @error('motif')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
+                </div>
+
             </div>
 
             <hr class="my-4">

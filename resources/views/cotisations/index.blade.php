@@ -46,6 +46,11 @@
 
         </a>
 
+        <a href="{{ route('cotisations.historique') }}" class="btn btn-outline-secondary">
+            <i class="bi bi-clock-history me-1"></i>
+            Historique
+        </a>
+
         <a href="{{ route('cotisations.create') }}"
            class="btn btn-primary">
 
@@ -272,6 +277,13 @@
 
                                     @csrf
                                     @method('DELETE')
+
+                                    <label class="form-label small text-start w-100" for="motif-suppression-{{ $cotisation->id }}">
+                                        Motif obligatoire
+                                    </label>
+                                    <textarea id="motif-suppression-{{ $cotisation->id }}" name="motif" rows="2"
+                                        maxlength="500" class="form-control mb-3" required
+                                        placeholder="Pourquoi supprimer ce paiement ?"></textarea>
 
                                     <button class="btn btn-danger">
 

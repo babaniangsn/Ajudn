@@ -40,6 +40,7 @@ Route::middleware('auth.admin')->group(function () {
     Route::get('membres/{membre}/photo', [MembreController::class, 'photo'])->name('membres.photo');
     Route::resource('membres', MembreController::class);
 
+    Route::get('cotisations/historique', [CotisationController::class, 'historique'])->name('cotisations.historique');
     Route::resource('cotisations', CotisationController::class)->except(['show']);
     Route::get('cotisations/{cotisation}/recu', [CotisationController::class, 'recu'])->name('cotisations.recu');
 
@@ -52,6 +53,7 @@ Route::middleware('auth.admin')->group(function () {
     Route::prefix('sauvegarde')->name('backup.')->group(function () {
         Route::get('/', [BackupController::class, 'index'])->name('index');
         Route::post('/', [BackupController::class, 'creer'])->name('creer');
+        Route::post('/{fichier}/restaurer', [BackupController::class, 'restaurer'])->name('restaurer');
         Route::get('/{fichier}/telecharger', [BackupController::class, 'telecharger'])->name('telecharger');
         Route::delete('/{fichier}', [BackupController::class, 'supprimer'])->name('supprimer');
     });

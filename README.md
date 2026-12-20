@@ -13,7 +13,8 @@ Application web complète de gestion des cotisations d'une association, dévelop
 - Recherche et filtrage des membres et des cotisations
 - Génération de reçus PDF (barryvdh/laravel-dompdf)
 - Export Excel et PDF des membres et des cotisations (maatwebsite/excel)
-- Sauvegarde de la base de données (mysqldump)
+- Sauvegarde et restauration SQL de la base de données
+- Historique des créations, corrections et suppressions de cotisations
 - Interface responsive (Bootstrap 5 + Bootstrap Icons)
 
 ## 🧰 Prérequis
@@ -21,7 +22,6 @@ Application web complète de gestion des cotisations d'une association, dévelop
 - PHP >= 8.2 (recommandé 8.3) avec les extensions : `pdo_mysql`, `mbstring`, `openssl`, `tokenizer`, `xml`, `ctype`, `json`, `gd`
 - Composer 2.x
 - MySQL 5.7+ / MariaDB 10.3+
-- (Optionnel) `mysqldump` accessible dans le PATH pour la fonctionnalité de sauvegarde
 
 ## 🚀 Installation
 
@@ -162,9 +162,11 @@ public/                  → Point d'entrée, CSS, assets publics
 
 ## 💾 Sauvegarde de la base de données
 
-Depuis le menu **Sauvegarde**, cliquez sur "Nouvelle sauvegarde" pour générer un fichier `.sql` via `mysqldump`. Le fichier peut ensuite être téléchargé ou supprimé.
+Depuis le menu **Sauvegarde**, cliquez sur "Nouvelle sauvegarde" pour générer un fichier SQL. Chaque restauration crée d'abord une sauvegarde de la base en cours, puis restaure le fichier sélectionné.
 
-> `mysqldump` doit être installé sur le serveur (inclus par défaut avec XAMPP, WAMP, Laragon, ou une installation MySQL standard).
+Une sauvegarde automatique est planifiée chaque jour à 02 h. En production, configurez le serveur pour lancer le planificateur Laravel chaque minute avec `php artisan schedule:run`.
+
+Les corrections et suppressions de cotisations exigent un motif et sont consultables depuis **Cotisations → Historique**.
 
 ## 🌐 Déploiement sur un hébergement gratuit
 

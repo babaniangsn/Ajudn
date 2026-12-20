@@ -3,11 +3,13 @@
 namespace App\Http\Controllers;
 
 use App\Models\Cotisation;
+use App\Models\CotisationHistorique;
 use App\Models\Membre;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Response;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 /**
@@ -66,8 +68,20 @@ class CotisationController extends Controller
         }
 
         $donnees['reference'] = Cotisation::genererReference();
+        $cotisation = DB::transaction(function () use ($donnees): Cotisation {
+            $cotisation = Cotisation::create($donnees);
+            $cotisation->load('membre');
 
-        Cotisation::create($donnees);
+            CotisationHistorique::create([
+                'cotisation_id' => $cotisation->id,
+                'membre_id' => $cotisation->membre_id,
+                'admin_id' => auth()->id(),
+                'action' => 'création',
+                'donnees_apres' => $this->instantane($cotisation),
+            ]);
+
+            return $cotisation;
+        });
 
         return redirect()->route('cotisations.index')
             ->with('success', 'Le paiement a été enregistré avec succès.');
@@ -86,17 +100,54 @@ class CotisationController extends Controller
         $donnees = $request->validate([
             'montant' => ['required', 'numeric', 'min:1'],
             'date_paiement' => ['required', 'date'],
+            'motif' => ['required', 'string', 'max:500'],
         ]);
 
-        $cotisation->update($donnees);
+        $motif = $donnees['motif'];
+        unset($donnees['motif']);
+        $avant = $this->instantane($cotisation->loadMissing('membre'));
+
+        DB::transaction(function () use ($cotisation, $donnees, $motif, $avant): void {
+            $cotisation->update($donnees);
+            $apres = $this->instantane($cotisation->fresh('membre'));
+
+            CotisationHistorique::create([
+                'cotisation_id' => $cotisation->id,
+                'membre_id' => $cotisation->membre_id,
+                'admin_id' => auth()->id(),
+                'action' => 'modification',
+                'motif' => $motif,
+                'donnees_avant' => $avant,
+                'donnees_apres' => $apres,
+            ]);
+        });
 
         return redirect()->route('cotisations.index')
             ->with('success', 'Le paiement a été mis à jour.');
     }
 
-    public function destroy(Cotisation $cotisation): RedirectResponse
+    public function destroy(Request $request, Cotisation $cotisation): RedirectResponse
     {
-        $cotisation->delete();
+        $donnees = $request->validate([
+            'motif' => ['required', 'string', 'max:500'],
+        ], [
+            'motif.required' => 'Indiquez pourquoi ce paiement est supprimé.',
+        ]);
+
+        $avant = $this->instantane($cotisation->loadMissing('membre'));
+
+        DB::transaction(function () use ($cotisation, $donnees, $avant): void {
+            CotisationHistorique::create([
+                'cotisation_id' => $cotisation->id,
+                'membre_id' => $cotisation->membre_id,
+                'admin_id' => auth()->id(),
+                'action' => 'suppression',
+                'motif' => $donnees['motif'],
+                'donnees_avant' => $avant,
+            ]);
+
+            $cotisation->delete();
+        });
 
         return redirect()->route('cotisations.index')
             ->with('success', 'Le paiement a été supprimé.');
@@ -113,5 +164,27 @@ class CotisationController extends Controller
             ->setPaper('a5', 'portrait');
 
         return $pdf->stream('recu-'.$cotisation->reference.'.pdf');
+    }
+
+    public function historique(): View
+    {
+        $historiques = CotisationHistorique::with(['admin', 'membre'])
+            ->latest()
+            ->paginate(15);
+
+        return view('cotisations.historique', compact('historiques'));
+    }
+
+    private function instantane(Cotisation $cotisation): array
+    {
+        return [
+            'reference' => $cotisation->reference,
+            'membre' => $cotisation->membre?->nom_complet ?? 'Membre supprimé',
+            'membre_id' => $cotisation->membre_id,
+            'montant' => (string) $cotisation->montant,
+            'mois' => $cotisation->mois,
+            'annee' => $cotisation->annee,
+            'date_paiement' => $cotisation->date_paiement?->format('Y-m-d'),
+        ];
     }
 }

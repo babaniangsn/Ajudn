@@ -14,8 +14,8 @@
 
     <div class="alert alert-info">
         <i class="bi bi-info-circle me-1"></i>
-        La sauvegarde utilise l'outil <code>mysqldump</code>, qui doit être installé et accessible sur le serveur
-        (inclus par défaut avec la plupart des installations MySQL / XAMPP / WAMP / Laragon).
+        Une sauvegarde quotidienne est planifiée à 02 h. Le planificateur Laravel doit être lancé chaque minute sur le serveur.
+        Avant toute restauration, une sauvegarde de la base actuelle est créée automatiquement.
     </div>
 
     <div class="card">
@@ -36,6 +36,13 @@
                                 <a href="{{ route('backup.telecharger', basename($fichier)) }}" class="btn btn-sm btn-outline-primary">
                                     <i class="bi bi-download"></i> Télécharger
                                 </a>
+                                <form action="{{ route('backup.restaurer', basename($fichier)) }}" method="POST" class="d-inline"
+                                    onsubmit="return confirm('La restauration remplacera les données actuelles. Une sauvegarde de sécurité sera créée avant de continuer. Restaurer cette sauvegarde ?')">
+                                    @csrf
+                                    <button class="btn btn-sm btn-outline-warning">
+                                        <i class="bi bi-arrow-counterclockwise"></i> Restaurer
+                                    </button>
+                                </form>
                                 <form action="{{ route('backup.supprimer', basename($fichier)) }}" method="POST" class="d-inline">
                                     @csrf @method('DELETE')
                                     <button class="btn btn-sm btn-outline-danger" onclick="return confirm('Supprimer cette sauvegarde ?')">
