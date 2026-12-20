@@ -31,12 +31,9 @@ class Membre extends Model
         'telephone',
         'profession',
         'photo',
+        'role',
         'date_adhesion',
         'statut',
-<<<<<<< HEAD
-=======
-        'role',
->>>>>>> 16715c28c5c0a41c9a3702ff2f0ffdc7a5d19a52
         'carte',
     ];
 

@@ -17,6 +17,17 @@ class CotisationController extends Controller
 {
     public function index(Request $request): View
     {
+        $moisSelectionne = $request->integer('mois');
+        $anneeSelectionnee = $request->integer('annee');
+
+        if ($moisSelectionne < 1 || $moisSelectionne > 12) {
+            $moisSelectionne = now()->month;
+        }
+
+        if ($anneeSelectionnee < 2000 || $anneeSelectionnee > 2100) {
+            $anneeSelectionnee = now()->year;
+        }
+
         $cotisations = Cotisation::with('membre')
             ->when($request->filled('mois'), fn ($q) => $q->where('mois', $request->query('mois')))
             ->when($request->filled('annee'), fn ($q) => $q->where('annee', $request->query('annee')))
@@ -27,14 +38,35 @@ class CotisationController extends Controller
         return view('cotisations.index', [
             'cotisations' => $cotisations,
             'filtres' => $request->only(['mois', 'annee']),
+            'membresNonInscrits' => Membre::actifs()
+                ->whereDoesntHave('cotisations', function ($q) use ($moisSelectionne, $anneeSelectionnee) {
+                    $q->where('mois', $moisSelectionne)->where('annee', $anneeSelectionnee);
+                })
+                ->orderBy('nom')
+                ->get(),
+            'moisSelectionne' => $moisSelectionne,
+            'anneeSelectionnee' => $anneeSelectionnee,
         ]);
     }
 
     public function create(Request $request): View
     {
+        $moisSelectionne = $request->integer('mois');
+        $anneeSelectionnee = $request->integer('annee');
+
+        if ($moisSelectionne < 1 || $moisSelectionne > 12) {
+            $moisSelectionne = now()->month;
+        }
+
+        if ($anneeSelectionnee < 2000 || $anneeSelectionnee > 2100) {
+            $anneeSelectionnee = now()->year;
+        }
+
         return view('cotisations.create', [
             'membres' => Membre::orderBy('nom')->orderBy('prenom')->get(),
             'membreSelectionne' => $request->integer('membre_id'),
+            'moisSelectionne' => $moisSelectionne,
+            'anneeSelectionnee' => $anneeSelectionnee,
         ]);
     }
 
@@ -110,7 +142,7 @@ class CotisationController extends Controller
         $cotisation->load('membre');
 
         $pdf = Pdf::loadView('pdf.recu', ['cotisation' => $cotisation])
-            ->setPaper('a5', 'portrait');
+            ->setPaper('a4', 'portrait');
 
         return $pdf->stream('recu-'.$cotisation->reference.'.pdf');
     }

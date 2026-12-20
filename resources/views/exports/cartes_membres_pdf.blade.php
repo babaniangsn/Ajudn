@@ -39,8 +39,8 @@
 @if ($membres->isEmpty())
     <div class="empty">Aucun membre à inclure dans le document.</div>
 @else
-    @foreach ($membres->chunk(8) as $lot)
-        <div class="sheet" @if (! $loop->first) style="page-break-before: always;" @endif>
+    @foreach ($membres->chunk(8, false) as $lot)
+        <div class="sheet" @if (! $loop->last) style="page-break-after: always;" @endif>
             <table>
                 <tbody>
                 @for ($ligne = 0; $ligne < 4; $ligne++)

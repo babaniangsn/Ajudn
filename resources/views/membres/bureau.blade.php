@@ -4,33 +4,28 @@
 
 @section('contenu')
 
-<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
-
+<div class="page-heading">
     <div>
-        <h2 class="fw-bold mb-1">
-            <i class="bi bi-person-badge-fill text-primary me-2"></i>
-            Bureau de l'association
-        </h2>
-        <p class="text-muted mb-0">
-            Liste des responsables et membres du bureau.
-        </p>
+        <h1><i class="bi bi-person-badge-fill me-2 text-primary"></i>Bureau de l’association</h1>
     </div>
-
-    <div class="d-flex flex-wrap gap-2">
+    <div class="page-actions">
         <a href="{{ route('membres.index') }}" class="btn btn-outline-secondary">
             <i class="bi bi-arrow-left me-1"></i>
             Retour
         </a>
 
-        <a href="{{ route('exports.bureau.pdf') }}" target="_blank" class="btn btn-outline-danger">
+        <a href="{{ route('exports.bureau.pdf') }}" target="_blank" rel="noopener" class="btn btn-outline-danger">
             <i class="bi bi-file-earmark-pdf me-1"></i>
             Imprimer PDF
         </a>
     </div>
-
 </div>
 
-<div class="card border-0 shadow rounded-4">
+<section class="card" aria-label="Membres du bureau">
+    <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <h2 class="h5 mb-0">Responsables</h2>
+        <span class="badge bg-light text-dark border">{{ $membres->count() }} membre(s)</span>
+    </div>
     <div class="card-body p-0">
         <div class="table-responsive">
             <table class="table table-hover align-middle mb-0">
@@ -71,6 +66,6 @@
             </table>
         </div>
     </div>
-</div>
+</section>
 
 @endsection

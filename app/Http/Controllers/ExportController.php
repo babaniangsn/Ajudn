@@ -24,15 +24,30 @@ class ExportController extends Controller
         return $pdf->stream('membres-'.now()->format('Y-m-d').'.pdf');
     }
 
-<<<<<<< HEAD
+    public function bureauPdf(): Response
+    {
+        $membres = Membre::query()
+            ->whereNotNull('role')
+            ->where('role', '!=', '')
+            ->orderBy('nom')
+            ->orderBy('prenom')
+            ->get();
+
+        $pdf = Pdf::loadView('exports.bureau_pdf', compact('membres'))
+            ->setPaper('a4', 'portrait');
+
+        return $pdf->stream('bureau-'.now()->format('Y-m-d').'.pdf');
+    }
+
     public function cartesMembresPdf(Request $request): Response
     {
         $donnees = $request->validate([
             'membres' => ['required', 'array', 'min:1'],
-            'membres.*' => ['required', 'integer', 'distinct', 'exists:membres,id'],
+            'membres.*' => ['required', 'integer', 'distinct', 'exists:membres,id,carte,1'],
         ], [
             'membres.required' => 'Sélectionnez au moins une carte à imprimer.',
             'membres.min' => 'Sélectionnez au moins une carte à imprimer.',
+            'membres.*.exists' => 'Un membre sélectionné n’a pas de carte disponible pour l’impression.',
         ]);
 
         $membres = Membre::query()
@@ -79,20 +94,6 @@ class ExportController extends Controller
             ->paginate(15);
 
         return view('membres.historique_cartes', compact('impressions'));
-=======
-    public function bureauPdf(): Response
-    {
-        $membres = Membre::query()
-            ->whereNotNull('role')
-            ->where('role', '!=', '')
-            ->orderBy('nom')
-            ->orderBy('prenom')
-            ->get();
-
-        $pdf = Pdf::loadView('exports.bureau_pdf', compact('membres'))->setPaper('a4', 'landscape');
-
-        return $pdf->stream('bureau-'.now()->format('Y-m-d').'.pdf');
->>>>>>> 16715c28c5c0a41c9a3702ff2f0ffdc7a5d19a52
     }
 
     public function cotisationsPdf(): Response

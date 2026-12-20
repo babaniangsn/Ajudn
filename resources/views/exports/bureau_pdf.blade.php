@@ -6,7 +6,7 @@
     <title>Bureau de l'association - AJUDN</title>
 
     <style>
-        @page { margin: 15mm; }
+        @page { size: A4 portrait; margin: 15mm; }
 
         body {
             font-family: DejaVu Sans, sans-serif;
@@ -16,14 +16,14 @@
 
         .header {
             text-align: center;
-            border-bottom: 2px solid #0d6efd;
+            border-bottom: 2px solid #176b4b;
             padding-bottom: 10px;
             margin-bottom: 20px;
         }
 
         .header h1 {
             margin: 0;
-            color: #0d6efd;
+            color: #176b4b;
             font-size: 22px;
         }
 
@@ -40,7 +40,7 @@
         }
 
         th {
-            background: #0d6efd;
+            background: #176b4b;
             color: #fff;
             padding: 8px;
             border: 1px solid #dee2e6;
@@ -54,6 +54,7 @@
         }
 
         .center { text-align: center; }
+        tbody tr:nth-child(even) { background: #f7faf6; }
         .footer {
             margin-top: 20px;
             text-align: right;

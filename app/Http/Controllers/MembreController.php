@@ -52,6 +52,12 @@ class MembreController extends Controller
         return redirect()->route('membres.index')
             ->with('success', 'Le membre a été ajouté avec succès.');
     }
+    public function edit(Membre $membre): View
+    {
+        return view('membres.edit', [
+            'membre' => $membre,
+        ]);
+    }
 
     public function show(Membre $membre): View
     {
@@ -72,10 +78,6 @@ class MembreController extends Controller
             ->when($filtre === 'avec', fn ($q) => $q->where('carte', true))
             ->when($filtre === 'sans', fn ($q) => $q->where('carte', false))
             ->orderBy('nom')
-<<<<<<< HEAD
-=======
-            ->orderBy('prenom')
->>>>>>> 16715c28c5c0a41c9a3702ff2f0ffdc7a5d19a52
             ->get();
 
         return view('membres.carte', [
@@ -84,10 +86,13 @@ class MembreController extends Controller
         ]);
     }
 
-<<<<<<< HEAD
     public function cartes(): View
     {
-        $membres = Membre::query()->orderBy('nom')->orderBy('prenom')->get();
+        $membres = Membre::query()
+            ->where('carte', true)
+            ->orderBy('nom')
+            ->orderBy('prenom')
+            ->get();
 
         return view('membres.cartes', compact('membres'));
     }
@@ -97,7 +102,7 @@ class MembreController extends Controller
         abort_unless($membre->photo && Storage::disk('local')->exists($membre->photo), 404);
 
         return response()->file(Storage::disk('local')->path($membre->photo));
-=======
+    }
     public function bureau(): View
     {
         $membres = Membre::query()
@@ -110,12 +115,6 @@ class MembreController extends Controller
         return view('membres.bureau', [
             'membres' => $membres,
         ]);
->>>>>>> 16715c28c5c0a41c9a3702ff2f0ffdc7a5d19a52
-    }
-
-    public function edit(Membre $membre): View
-    {
-        return view('membres.edit', compact('membre'));
     }
 
     public function update(Request $request, Membre $membre): RedirectResponse
@@ -159,22 +158,15 @@ class MembreController extends Controller
             'telephone' => ['nullable', 'string', 'max:30'],
             'profession' => ['nullable', 'string', 'max:100'],
             'photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png', 'max:2048'],
+            'role' => ['nullable', 'string', 'max:100'],
             'date_adhesion' => ['required', 'date'],
             'statut' => ['required', 'in:actif,inactif'],
-<<<<<<< HEAD
-=======
-            'role' => ['nullable', 'string', 'max:100'],
->>>>>>> 16715c28c5c0a41c9a3702ff2f0ffdc7a5d19a52
             'carte' => ['required', 'boolean'],
         ], [
             'nom.required' => 'Le nom est obligatoire.',
             'prenom.required' => 'Le prénom est obligatoire.',
             'date_adhesion.required' => "La date d'adhésion est obligatoire.",
             'statut.required' => 'Le statut est obligatoire.',
-<<<<<<< HEAD
-=======
-            'role.max' => 'Le rôle est trop long.',
->>>>>>> 16715c28c5c0a41c9a3702ff2f0ffdc7a5d19a52
             'carte.required' => 'Le statut de la carte est obligatoire.',
             'carte.boolean' => 'Le statut de la carte est invalide.',
         ]);
